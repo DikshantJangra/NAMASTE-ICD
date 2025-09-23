@@ -101,6 +101,7 @@ class TerminologyStore {
         },
         { code: "SID-RES-015", display: "Irumal (cough - Siddha)", definition: "Siddha cough pattern" },
         { code: "UNA-DIG-030", display: "So-e-Meda (metabolic disorder)", definition: "Unani metabolic imbalance" },
+        { code: "AYU-GEN-001", display: "Jwara", definition: "Fever as a systemic symptom in Ayurveda" },
       ],
     }
 
@@ -118,6 +119,7 @@ class TerminologyStore {
         { code: "TM2-HE01", display: "Head wind pattern" },
         { code: "TM2-DA02", display: "Stomach heat with counterflow" },
         { code: "TM2-GE10", display: "General qi/blood disharmony" },
+        { code: "MG25.0", display: "Fever" },
       ],
     }
 
@@ -178,6 +180,11 @@ class TerminologyStore {
               code: "UNA-DIG-030",
               display: "So-e-Meda (metabolic disorder)",
               target: [{ code: "TM2-GE10", display: "General qi/blood disharmony", equivalence: "relatedto" }],
+            },
+            {
+              code: "AYU-GEN-001",
+              display: "Jwara",
+              target: [{ code: "MG25.0", display: "Fever", equivalence: "equivalent" }],
             },
           ],
         },

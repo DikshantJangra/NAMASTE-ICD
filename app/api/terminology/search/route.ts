@@ -30,13 +30,10 @@ export async function GET(req: NextRequest) {
   }
 
   const enriched = items.map((it) => {
-    let mapped: { code: string; display?: string }[] = []
-    if (it.system === (getStore().constructor as any)["NAMASTE_URL"]) {
-      mapped = store.translate(
-        { system: it.system, code: it.code, display: it.display },
-        (getStore().constructor as any)["ICD11_TM2_URL"],
-      )
-    }
+    const mapped = store.translate(
+      { system: it.system, code: it.code, display: it.display },
+      (getStore().constructor as any)["ICD11_TM2_URL"],
+    )
     const suggestions = mapped.length ? [] : icdSuggestions
     return { ...it, mapped, suggestions }
   })

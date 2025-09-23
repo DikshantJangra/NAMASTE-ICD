@@ -3,13 +3,19 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { getToken } from "@/lib/client/auth"
 import { useToast } from "@/hooks/use-toast"
 
-export default function FhirBundleUpload() {
+export default function FhirBundleUpload({ bundleText }: { bundleText?: string }) {
   const { toast } = useToast()
   const [text, setText] = useState<string>("")
+
+  useEffect(() => {
+    if (bundleText) {
+      setText(bundleText)
+    }
+  }, [bundleText])
 
   async function submit() {
     try {

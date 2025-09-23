@@ -16,6 +16,7 @@ export type ProblemItem = {
 
 export default function TerminologyDemo() {
   const [problems, setProblems] = useState<ProblemItem[]>([])
+  const [bundleText, setBundleText] = useState("")
 
   function addProblem(item: ProblemItem) {
     setProblems((prev) => {
@@ -28,15 +29,19 @@ export default function TerminologyDemo() {
     setProblems((prev) => prev.filter((p) => !(p.code === code && p.system === system)))
   }
 
+  function handleExport(bundle: any) {
+    setBundleText(JSON.stringify(bundle, null, 2))
+  }
+
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
       <div className="space-y-6">
         <DualSearch onAdd={addProblem} />
-        <FhirBundleUpload />
+        <FhirBundleUpload bundleText={bundleText} />
         <NamasteIngest />
       </div>
       <div className="space-y-6">
-        <ProblemListBuilder problems={problems} onRemove={removeProblem} />
+        <ProblemListBuilder problems={problems} onRemove={removeProblem} onExport={handleExport} />
         <AuditViewer />
       </div>
     </div>

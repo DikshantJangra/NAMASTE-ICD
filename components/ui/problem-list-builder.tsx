@@ -9,51 +9,33 @@ import { useToast } from "@/hooks/use-toast"
 export default function ProblemListBuilder({
   problems,
   onRemove,
+  onExport,
 }: {
   problems: ProblemItem[]
   onRemove: (code: string, system: string) => void
+  onExport: (bundle: any) => void
 }) {
   const { toast } = useToast()
-  const [busy, setBusy] = useState(false)
 
-  async function exportBundle() {
-    setBusy(true)
-    try {
-      const bundle = {
-        resourceType: "Bundle",
-        type: "collection",
-        entry: problems.map((p) => ({
-          resource: {
-            resourceType: "Condition",
-            code: {
-              coding: [{ system: p.system, code: p.code, display: p.display }],
-              text: p.display,
-            },
+  function exportBundle() {
+    const bundle = {
+      resourceType: "Bundle",
+      type: "collection",
+      entry: problems.map((p) => ({
+        resource: {
+          resourceType: "Condition",
+          code: {
+            coding: [{ system: p.system, code: p.code, display: p.display }],
+            text: p.display,
           },
-        })),
-      }
-      const r = await fetch("/api/fhir/bundle", {
-        method: "POST",
-        body: JSON.stringify(bundle),
-        headers: { "Content-Type": "application/json" },
-      })
-      const j = await r.json()
-      if (!r.ok) {
-        throw new Error(j.error || "Failed to export bundle")
-      }
-      toast({
-        title: "Bundle Exported",
-        description: `Successfully created bundle with ${j.entries} entries.`,
-      })
-    } catch (e: any) {
-      toast({
-        variant: "destructive",
-        title: "Export Failed",
-        description: e.message || "An unknown error occurred.",
-      })
-    } finally {
-      setBusy(false)
+        },
+      })),
     }
+    onExport(bundle)
+    toast({
+      title: "Bundle Generated",
+      description: "The FHIR bundle has been generated and is ready for validation.",
+    })
   }
 
   return (
@@ -84,8 +66,8 @@ export default function ProblemListBuilder({
           ))}
         </ul>
         <div className="flex items-center justify-between">
-          <Button onClick={exportBundle} disabled={busy} className="bg-primary text-primary-foreground hover:opacity-90">
-            {busy ? "Exporting…" : "Export as FHIR Bundle"}
+          <Button onClick={exportBundle} disabled={problems.length === 0} className="bg-primary text-primary-foreground hover:opacity-90">
+            Export as FHIR Bundle
           </Button>
         </div>
       </CardContent>

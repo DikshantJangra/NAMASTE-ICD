@@ -29,7 +29,7 @@ type Props = {
   onAdd: (item: Item) => void
 }
 
-const exampleTerms = ["Agnimandya", "Kasa", "Jwara", "headache", "cough", "fever"]
+const exampleTerms = ["Agnimandya", "Kasa", "Jwara", "headache", "cough"]
 
 export default function DualSearch({ onAdd }: Props) {
   const { toast } = useToast()
